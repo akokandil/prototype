@@ -4,7 +4,7 @@ export interface Category {
   id: string;
   name: string;
   slug: string;
-  description?: string;
+  description?: string | undefined;
 }
 
 export interface ProductVariant {
@@ -25,7 +25,7 @@ export interface Product {
   shortDescription: string;
   description: string;
   price: number;
-  compareAtPrice?: number;
+  compareAtPrice?: number | undefined;
   categoryId: string;
   images: string[];
   rating: number;
@@ -82,7 +82,7 @@ export interface OrderItem {
   image: string;
   price: number;
   quantity: number;
-  variants?: Record<string, string>;
+  variants?: Record<string, string> | undefined;
 }
 
 export interface Order {
@@ -101,7 +101,7 @@ export interface Order {
   total: number;
   status: OrderStatus;
   paymentMethod: PaymentMethod;
-  notes?: string;
+  notes?: string | undefined;
   createdAt: string;
 }
 
@@ -151,5 +151,5 @@ export interface CartItem {
   price: number;
   quantity: number;
   stock: number;
-  variants?: Record<string, string>;
+  variants?: Record<string, string> | undefined;
 }
