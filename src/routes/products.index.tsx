@@ -59,8 +59,9 @@ function ProductsPage() {
       productsApi.list({
         search: debounced,
         categoryId,
-        minPrice: priceRange[0],
-        maxPrice: priceRange[1],
+        minPrice: priceRange[0] ?? 0,
+        maxPrice: priceRange[1] ?? 250,
+
         minRating: Number(minRating),
         sort,
         page,
