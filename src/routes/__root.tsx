@@ -11,6 +11,10 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { Toaster } from "@/components/ui/sonner";
+import { CartProvider } from "@/store/cart";
+import { AuthProvider } from "@/store/auth";
+
 
 function NotFoundComponent() {
   return (
