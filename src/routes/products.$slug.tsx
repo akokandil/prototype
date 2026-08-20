@@ -146,7 +146,7 @@ function ProductDetail({ product, currency, onAdd, onBuyNow }: DetailProps) {
                   aria-label={`View image ${index + 1}`}
                   className={
                     "size-20 overflow-hidden rounded-lg border transition-colors " +
-                    (index === activeImage ? "border-primary" : "border-border hover:border-primary/50")
+                    (index === activeImage ? "border-accent" : "border-border hover:border-accent/50")
                   }
                 >
                   <img src={image} alt="" loading="lazy" className="size-full object-cover" />
@@ -174,9 +174,9 @@ function ProductDetail({ product, currency, onAdd, onBuyNow }: DetailProps) {
             </div>
 
             <div className="mt-5 flex items-end gap-3">
-              <span className="text-3xl font-medium">{formatCurrency(product.price, currency)}</span>
+              <span className="text-3xl font-bold text-success">{formatCurrency(product.price, currency)}</span>
               {product.compareAtPrice ? (
-                <span className="pb-1 text-sm text-muted-foreground line-through">
+                <span className="pb-1 text-sm text-destructive/80 line-through">
                   {formatCurrency(product.compareAtPrice, currency)}
                 </span>
               ) : null}
@@ -196,8 +196,8 @@ function ProductDetail({ product, currency, onAdd, onBuyNow }: DetailProps) {
                       className={
                         "rounded-full border px-4 py-1.5 text-sm transition-colors " +
                         (selected[variant.name] === option
-                          ? "border-primary bg-primary text-primary-foreground"
-                          : "border-border hover:border-primary/60")
+                          ? "border-accent bg-accent text-accent-foreground"
+                          : "border-border hover:border-accent/60")
                       }
                     >
                       {option}
@@ -304,7 +304,7 @@ function ProductDetail({ product, currency, onAdd, onBuyNow }: DetailProps) {
         </section>
 
         <div className="mt-12 flex items-center gap-2 rounded-lg border border-border bg-secondary/40 p-4 text-sm text-muted-foreground">
-          <Check className="size-4 text-primary" /> Secure checkout · Ready for card, PayPal or cash on
+          <Check className="size-4 text-accent" /> Secure checkout · Ready for card, PayPal or cash on
           delivery.
         </div>
       </div>

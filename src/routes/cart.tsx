@@ -65,7 +65,7 @@ function CartPage() {
                         <Link
                           to="/products/$slug"
                           params={{ slug: item.slug }}
-                          className="font-medium hover:text-primary"
+                          className="font-medium transition-colors hover:text-accent"
                         >
                           {item.name}
                         </Link>
@@ -140,9 +140,9 @@ function CartPage() {
                 </p>
               ) : null}
               <Separator className="my-4" />
-              <div className="flex justify-between text-base font-medium">
+              <div className="flex justify-between text-base font-bold">
                 <span>Total</span>
-                <span>{formatCurrency(total, currency)}</span>
+                <span className="text-success">{formatCurrency(total, currency)}</span>
               </div>
               <Button asChild size="lg" className="mt-6 w-full">
                 <Link to="/checkout">Proceed to checkout</Link>

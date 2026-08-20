@@ -171,7 +171,7 @@ function CheckoutPage() {
                   <Label
                     key={method.value}
                     htmlFor={method.value}
-                    className="flex cursor-pointer items-center gap-3 rounded-lg border border-border p-4 transition-colors hover:border-primary/50 has-[button[data-state=checked]]:border-primary"
+                    className="flex cursor-pointer items-center gap-3 rounded-lg border border-border p-4 transition-colors hover:border-accent/50 has-[button[data-state=checked]]:border-accent"
                   >
                     <RadioGroupItem value={method.value} id={method.value} />
                     <method.icon className="size-4 text-muted-foreground" />

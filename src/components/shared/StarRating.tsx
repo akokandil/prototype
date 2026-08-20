@@ -25,7 +25,7 @@ export function StarRating({ rating, size = "sm", className, onChange }: StarRat
             <Star
               className={cn(
                 sizes[size],
-                value <= Math.round(rating) ? "fill-primary text-primary" : "text-muted-foreground/40",
+                value <= Math.round(rating) ? "fill-warning text-warning" : "text-muted-foreground/40",
               )}
             />
           </button>
@@ -34,7 +34,7 @@ export function StarRating({ rating, size = "sm", className, onChange }: StarRat
             key={value}
             className={cn(
               sizes[size],
-              value <= Math.round(rating) ? "fill-primary text-primary" : "text-muted-foreground/30",
+              value <= Math.round(rating) ? "fill-warning text-warning" : "text-muted-foreground/30",
             )}
           />
         ),

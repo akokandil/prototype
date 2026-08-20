@@ -9,11 +9,11 @@ export function ProductCard({ product, currency = "$" }: { product: Product; cur
   const outOfStock = product.stock <= 0;
 
   return (
-    <article className="group flex flex-col overflow-hidden rounded-xl border border-border bg-card transition-shadow duration-300 hover:shadow-[var(--shadow-lift)]">
+    <article className="group flex flex-col overflow-hidden rounded-xl border border-border bg-card transition-all duration-300 hover:-translate-y-1 hover:shadow-[var(--shadow-lift)]">
       <Link
         to="/products/$slug"
         params={{ slug: product.slug }}
-        className="relative block aspect-square overflow-hidden bg-muted"
+        className="relative block aspect-square overflow-hidden bg-white"
       >
         <img
           src={product.images[0]}
@@ -21,7 +21,7 @@ export function ProductCard({ product, currency = "$" }: { product: Product; cur
           loading="lazy"
           width={900}
           height={900}
-          className="size-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+          className="size-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.06]"
         />
         <div className="absolute top-3 left-3 flex flex-col gap-1.5">
           {product.bestSeller ? <Badge>Best seller</Badge> : null}
@@ -36,15 +36,19 @@ export function ProductCard({ product, currency = "$" }: { product: Product; cur
 
       <div className="flex flex-1 flex-col gap-2 p-4">
         <div className="flex items-start justify-between gap-3">
-          <h3 className="font-display text-lg leading-tight">
-            <Link to="/products/$slug" params={{ slug: product.slug }} className="hover:text-primary">
+          <h3 className="font-display text-lg leading-tight font-medium">
+            <Link
+              to="/products/$slug"
+              params={{ slug: product.slug }}
+              className="transition-colors hover:text-accent"
+            >
               {product.name}
             </Link>
           </h3>
           <div className="text-right">
-            <div className="font-medium">{formatCurrency(product.price, currency)}</div>
+            <div className="font-bold text-success">{formatCurrency(product.price, currency)}</div>
             {product.compareAtPrice ? (
-              <div className="text-xs text-muted-foreground line-through">
+              <div className="text-xs text-destructive/80 line-through">
                 {formatCurrency(product.compareAtPrice, currency)}
               </div>
             ) : null}

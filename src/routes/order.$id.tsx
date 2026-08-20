@@ -49,7 +49,7 @@ function OrderConfirmationPage() {
         ) : (
           <div>
             <div className="flex items-center gap-3">
-              <CheckCircle2 className="size-8 text-primary" />
+              <CheckCircle2 className="size-8 text-success" />
               <h1 className="text-4xl">Thank you!</h1>
             </div>
             <p className="mt-3 text-sm text-muted-foreground">

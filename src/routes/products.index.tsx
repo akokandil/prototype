@@ -5,6 +5,7 @@ import { PackageSearch, Search, SlidersHorizontal } from "lucide-react";
 import { StorefrontLayout } from "@/components/storefront/StorefrontLayout";
 import { ProductCard } from "@/components/storefront/ProductCard";
 import { EmptyState } from "@/components/shared/EmptyState";
+import { Reveal } from "@/components/shared/Reveal";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -129,11 +130,13 @@ function ProductsPage() {
   return (
     <StorefrontLayout>
       <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
-        <p className="eyebrow">Catalogue</p>
-        <h1 className="mt-2 text-4xl">All products</h1>
-        <p className="mt-2 max-w-xl text-sm text-muted-foreground">
-          {query.data?.total ?? 0} pieces available. Everything ships within 24 hours.
-        </p>
+        <Reveal variant="fade">
+          <p className="eyebrow">Catalogue</p>
+          <h1 className="mt-2 text-4xl">All products</h1>
+          <p className="mt-2 max-w-xl text-sm text-muted-foreground">
+            {query.data?.total ?? 0} pieces available. Everything ships within 24 hours.
+          </p>
+        </Reveal>
 
         <div className="mt-8 grid gap-8 lg:grid-cols-[240px_1fr]">
           <aside className="space-y-4">
@@ -208,8 +211,10 @@ function ProductsPage() {
                 />
               ) : (
                 <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
-                  {query.data?.items.map((product) => (
-                    <ProductCard key={product.id} product={product} currency={settings.currencySymbol} />
+                  {query.data?.items.map((product, i) => (
+                    <Reveal key={product.id} delay={(i % PAGE_SIZE) * 70}>
+                      <ProductCard product={product} currency={settings.currencySymbol} />
+                    </Reveal>
                   ))}
                 </div>
               )}
